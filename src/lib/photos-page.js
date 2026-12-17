@@ -6,8 +6,8 @@
 // PHOTOS_VIDEO_URL on Vercel to any https:// video file). An empty src shows the written steps only.
 
 export const VIDEO = {
-  src: '',
-  poster: '',
+  src: '/video/upload-job-photos.mp4',
+  poster: '/video/upload-job-photos.jpg',
   minutes: 1,
 };
 

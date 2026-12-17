@@ -16,4 +16,5 @@ Mario approved a one minute vertical explainer video (Dec 17) showing clients ho
 
 ## Consequences
 
-- Until the final video is added, the page is steps only. HQ keeps its links off until then (`HQ_PHOTOS_HELP_LINK` in surge-hq).
+- The final cut Mario approved on Dec 17 (57.5s, 1080x1920, voiceover, captions) is `public/video/upload-job-photos.mp4`, poster `upload-job-photos.jpg`. Source: the "client-photo-upload-video" project files.
+- Swapping the video is replacing that file (same name) or changing `VIDEO.src`. Nothing in HQ changes.
