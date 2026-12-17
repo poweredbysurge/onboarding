@@ -3,7 +3,7 @@
 // Link format: /photos?c=<client-slug>&company=<Business name>&f=<Media folder id>  (all optional).
 
 import { FolderOpen, PlayCircle } from 'lucide-react';
-import { RULES, STEPS, VIDEO, folderLink, videoSrc } from '@/lib/photos-page';
+import { RULES, STEPS, VIDEO, folderLink, videoSrc, wideSrc } from '@/lib/photos-page';
 
 export const dynamic = 'force-dynamic';
 
@@ -28,11 +28,12 @@ export default async function Page({ searchParams }) {
   const company = one(params.company).slice(0, 80);
   const folder = folderLink(one(params.f));
   const src = videoSrc();
+  const wide = wideSrc();
 
   return (
     <main className="relative min-h-screen bg-surge-bg text-white">
       <div className="pointer-events-none absolute inset-0" style={GRID} aria-hidden="true" />
-      <div className="relative mx-auto max-w-xl px-5 pb-20 pt-10 sm:pt-14">
+      <div className="relative mx-auto max-w-xl px-5 pb-20 pt-10 sm:pt-14 md:max-w-3xl">
         <span className="font-mono text-xs uppercase tracking-[0.3em] text-surge-green">The Surge Agency</span>
         <h1 className="mt-3 font-display text-5xl uppercase leading-none tracking-wide sm:text-6xl">
           Add your job photos
@@ -42,7 +43,8 @@ export default async function Page({ searchParams }) {
         </p>
 
         {src ? (
-          <div className="mt-8 overflow-hidden rounded-2xl border border-white/10 bg-black">
+          // Portrait on phones, landscape on computers. Never autoplay: it plays with sound when tapped.
+          <div className={`mt-8 overflow-hidden rounded-2xl border border-white/10 bg-black ${wide ? 'md:hidden' : ''}`}>
             <video
               src={src}
               poster={VIDEO.poster || undefined}
@@ -50,6 +52,18 @@ export default async function Page({ searchParams }) {
               playsInline
               preload="metadata"
               className="mx-auto block max-h-[80vh] w-full"
+            />
+          </div>
+        ) : null}
+        {wide ? (
+          <div className="mt-8 hidden overflow-hidden rounded-2xl border border-white/10 bg-black md:block">
+            <video
+              src={wide}
+              poster={VIDEO.widePoster || undefined}
+              controls
+              playsInline
+              preload="metadata"
+              className="block aspect-video w-full"
             />
           </div>
         ) : null}
