@@ -6,8 +6,10 @@
 // PHOTOS_VIDEO_URL on Vercel to any https:// video file). An empty src shows the written steps only.
 
 export const VIDEO = {
-  src: '/video/upload-job-photos.mp4',
+  src: '/video/upload-job-photos.mp4', // portrait 1080x1920, shown on phones
   poster: '/video/upload-job-photos.jpg',
+  wideSrc: '/video/upload-job-photos-wide.mp4', // landscape 1920x1080, shown on computers (Mario, Dec 17)
+  widePoster: '/video/upload-job-photos-wide.jpg',
   minutes: 1,
 };
 
@@ -29,6 +31,11 @@ export const STEPS = [
 ];
 
 export const RULES = ['One folder per job', 'Street name only', 'Photos and videos', 'Before, during and after'];
+
+/** The landscape cut for wide screens. Off when PHOTOS_VIDEO_URL overrides the video, so both always match. */
+export function wideSrc(env = process.env.PHOTOS_VIDEO_URL) {
+  return videoSrc(env) === VIDEO.src ? VIDEO.wideSrc : '';
+}
 
 /** A Drive folder id from ?f=. Anything that is not a plain Drive id is ignored. */
 export function folderLink(id) {
