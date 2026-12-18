@@ -12,6 +12,11 @@
 const nextConfig = {
   // 1Password's toolkit ships a WebAssembly core. Keep it out of the bundle so it loads as-is.
   serverExternalPackages: ['@1password/sdk', '@1password/sdk-core'],
+  // Client onboarding pages, the ICP form and booking are private links, never search results.
+  // onboarding.thesurgeagency.com was showing in Google for searches on "surge" (Dec 18, 2026).
+  async headers() {
+    return [{ source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }];
+  },
   async rewrites() {
     return [
       // /<client> -> public/<client>/index.html  (covers /homesource and future clients)
